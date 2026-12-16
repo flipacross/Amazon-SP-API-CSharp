@@ -23,7 +23,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: blacksmith-4vcpu-ubuntu-2604
     outputs:
       package_id: ${{ steps.version.outputs.package_id }}
       package_version: ${{ steps.version.outputs.package_version }}
