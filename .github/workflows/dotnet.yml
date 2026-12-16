@@ -24,6 +24,11 @@ jobs:
         source-url: https://nuget.pkg.github.com/flipacross/index.json
       env:
         NUGET_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+    - name: Cache NuGet packages
+      uses: actions/cache@v5
+      with:
+        path: ~/.nuget/packages
+        key: nuget-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('Source/**/*.csproj') }}
     - name: Restore dependencies
       run: dotnet restore
     - name: Build
