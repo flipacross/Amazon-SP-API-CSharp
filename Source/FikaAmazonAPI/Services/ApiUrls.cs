@@ -847,6 +847,15 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Services
             public static string Contacts(string caseId) => $"{Case(caseId)}/contacts";
         }
 
+        protected class PromotionsApiUrls
+        {
+            private static readonly string _resourceBaseUrl = "/promotions/2025-12-01";
+
+            public static string Promotions => $"{_resourceBaseUrl}/promotions";
+            public static string Promotion(string promotionId) => $"{Promotions}/{promotionId}";
+            public static string Selection(string promotionId, string selectionId) => $"{Promotion(promotionId)}/selections/{selectionId}";
+        }
+
     }
 
 

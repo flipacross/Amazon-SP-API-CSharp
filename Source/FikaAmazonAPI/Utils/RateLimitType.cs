@@ -310,6 +310,9 @@
         Support_ListCases,
         Support_GetCase,
         Support_ListContacts,
+        Promotions_SearchPromotions,
+        Promotions_GetPromotion,
+        Promotions_GetSelection,
 
     }
 }

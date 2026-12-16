@@ -1,0 +1,259 @@
+{
+  "promotions": [
+    {
+      "promotionId": "037b9f28-293c-4be4-94c1-b4be7e2853d7",
+      "trackingId": "Percent Off 2026/11/12 23-55-41-834",
+      "marketplaceId": "A2EUQ1WTGCTBG2",
+      "promotionTitle": "00amm",
+      "promotionType": "BASKET_BUILDING",
+      "createdDate": "2026-11-12T20:56:30.708Z",
+      "lastUpdatedDate": "2026-11-12T21:28:02.944Z",
+      "schedule": {
+        "startDate": "2026-11-13T08:00:00+00:00",
+        "endDate": "2027-04-01T06:59:59+00:00"
+      },
+      "selection": {
+        "type": "CATALOG"
+      },
+      "budget": {
+        "type": "AMOUNT",
+        "value": 99999.0,
+        "currencyCode": "CAD"
+      },
+      "benefit": {
+        "discount": {
+          "type": "PERCENTAGE_OFF",
+          "percentOff": 5.0
+        },
+        "perCustomerUses": 1,
+        "stacking": "NOT_ALLOWED"
+      },
+      "issues": [],
+      "customerSegments": [],
+      "purchaseRequirements": {
+        "selection": {
+          "type": "CATALOG"
+        },
+        "condition": {
+          "amountThreshold": {
+            "type": "AT_LEAST",
+            "currency": {
+              "amount": 2.0,
+              "currencyCode": "CAD"
+            }
+          }
+        }
+      },
+      "merchandising": {
+        "displayOnWebsite": "ALLOWED"
+      },
+      "status": "RUNNING"
+    },
+    {
+      "promotionId": "15b15d2c-9057-4843-93ff-9cfb4a9e3cb1",
+      "trackingId": "Percent Off 2026/11/12 23-56-47-850",
+      "marketplaceId": "A2EUQ1WTGCTBG2",
+      "promotionTitle": "00amm",
+      "promotionType": "BASKET_BUILDING",
+      "createdDate": "2026-11-12T20:57:17.058Z",
+      "lastUpdatedDate": "2026-11-12T21:28:07.908Z",
+      "schedule": {
+        "startDate": "2026-11-13T08:00:00+00:00",
+        "endDate": "2027-04-01T06:59:59+00:00"
+      },
+      "selection": {
+        "type": "CATALOG"
+      },
+      "budget": {
+        "type": "AMOUNT",
+        "value": 99999.0,
+        "currencyCode": "CAD"
+      },
+      "benefit": {
+        "discount": {
+          "type": "PERCENTAGE_OFF",
+          "percentOff": 6.0
+        },
+        "perCustomerUses": 1,
+        "stacking": "NOT_ALLOWED"
+      },
+      "issues": [],
+      "customerSegments": [],
+      "purchaseRequirements": {
+        "selection": {
+          "type": "CATALOG"
+        },
+        "condition": {
+          "quantityThreshold": {
+            "type": "AT_LEAST",
+            "quantity": 2
+          }
+        }
+      },
+      "merchandising": {
+        "displayOnWebsite": "ALLOWED"
+      },
+      "status": "RUNNING"
+    },
+    {
+      "promotionId": "5daced4b-0a23-41aa-bd90-8f6e431c028f",
+      "trackingId": "ef0fe080-2a4a-48af-afe2-4d8dc7080ca7",
+      "marketplaceId": "A2EUQ1WTGCTBG2",
+      "promotionTitle": "2",
+      "promotionType": "BASKET_BUILDING",
+      "createdDate": "2025-09-25T06:29:37.325Z",
+      "lastUpdatedDate": "2026-09-03T08:17:54.015Z",
+      "schedule": {
+        "startDate": "2025-09-17T23:00:00+00:00",
+        "endDate": "2025-10-02T06:59:00+00:00"
+      },
+      "selection": {
+        "selectionId": "de8369d1-9e23-4c4c-88b8-75a2d98412e8",
+        "revisionId": 1,
+        "type": "ITEMS"
+      },
+      "budget": {
+        "type": "AMOUNT",
+        "value": 9999.0,
+        "currencyCode": "CAD"
+      },
+      "benefit": {
+        "discount": {
+          "type": "PERCENTAGE_OFF",
+          "percentOff": 5.0
+        },
+        "perCustomerUses": 1,
+        "stacking": "NOT_ALLOWED"
+      },
+      "issues": [],
+      "customerSegments": [],
+      "purchaseRequirements": {
+        "selection": {
+          "selectionId": "de8369d1-9e23-4c4c-88b8-75a2d98412e8",
+          "revisionId": 1,
+          "type": "ITEMS"
+        },
+        "condition": {
+          "amountThreshold": {
+            "type": "AT_LEAST",
+            "currency": {
+              "amount": 2.0,
+              "currencyCode": "CAD"
+            }
+          }
+        }
+      },
+      "merchandising": {
+        "displayOnWebsite": "ALLOWED"
+      },
+      "status": "CANCELLED"
+    },
+    {
+      "promotionId": "13b4cc30-a4b0-4861-bc8e-8d997ca3fc34",
+      "trackingId": "ef34e9bd-90b5-4899-8966-dcc8ac605224",
+      "marketplaceId": "A2EUQ1WTGCTBG2",
+      "promotionTitle": "2",
+      "promotionType": "BASKET_BUILDING",
+      "createdDate": "2025-09-02T04:53:48.983Z",
+      "lastUpdatedDate": "2026-08-26T09:04:41.313Z",
+      "schedule": {
+        "startDate": "2025-09-01T19:00:00+00:00",
+        "endDate": "2025-11-09T07:59:00+00:00"
+      },
+      "selection": {
+        "selectionId": "f582167a-994b-4be1-a4c0-64c25b6ff94e",
+        "revisionId": 1,
+        "type": "ITEMS"
+      },
+      "budget": {
+        "type": "AMOUNT",
+        "value": 99999.0,
+        "currencyCode": "CAD"
+      },
+      "benefit": {
+        "discount": {
+          "type": "PERCENTAGE_OFF",
+          "percentOff": 6.0
+        },
+        "perCustomerUses": 1,
+        "stacking": "NOT_ALLOWED"
+      },
+      "issues": [],
+      "customerSegments": [],
+      "purchaseRequirements": {
+        "selection": {
+          "selectionId": "f582167a-994b-4be1-a4c0-64c25b6ff94e",
+          "revisionId": 1,
+          "type": "ITEMS"
+        },
+        "condition": {
+          "quantityThreshold": {
+            "type": "AT_LEAST",
+            "quantity": 1
+          }
+        },
+        "claimCode": {
+          "type": "GROUP",
+          "value": "SAMPLECODE"
+        }
+      },
+      "merchandising": {
+        "displayOnWebsite": "ALLOWED"
+      },
+      "status": "CANCELLED"
+    },
+    {
+      "promotionId": "00000000-0000-0000-0000-000000000001",
+      "trackingId": "synthetic-unknown-status",
+      "marketplaceId": "A2EUQ1WTGCTBG2",
+      "promotionTitle": "00amm",
+      "promotionType": "BASKET_BUILDING",
+      "createdDate": "2026-11-12T20:56:30.708Z",
+      "lastUpdatedDate": "2026-11-12T21:28:02.944Z",
+      "schedule": {
+        "startDate": "2026-11-13T08:00:00+00:00",
+        "endDate": "2027-04-01T06:59:59+00:00"
+      },
+      "selection": {
+        "type": "CATALOG"
+      },
+      "budget": {
+        "type": "AMOUNT",
+        "value": 99999.0,
+        "currencyCode": "CAD"
+      },
+      "benefit": {
+        "discount": {
+          "type": "PERCENTAGE_OFF",
+          "percentOff": 5.0
+        },
+        "perCustomerUses": 1,
+        "stacking": "NOT_ALLOWED"
+      },
+      "issues": [],
+      "customerSegments": [],
+      "purchaseRequirements": {
+        "selection": {
+          "type": "CATALOG"
+        },
+        "condition": {
+          "amountThreshold": {
+            "type": "AT_LEAST",
+            "currency": {
+              "amount": 2.0,
+              "currencyCode": "CAD"
+            }
+          }
+        }
+      },
+      "merchandising": {
+        "displayOnWebsite": "ALLOWED"
+      },
+      "status": "SOMETHING_NEW"
+    }
+  ],
+  "totalResults": 5,
+  "pagination": {
+    "nextToken": "synthetic-next-token"
+  }
+}

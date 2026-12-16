@@ -1,0 +1,49 @@
+{
+  "promotionId": "037b9f28-293c-4be4-94c1-b4be7e2853d7",
+  "trackingId": "Percent Off 2026/11/12 23-55-41-834",
+  "marketplaceId": "A2EUQ1WTGCTBG2",
+  "promotionTitle": "00amm",
+  "promotionType": "BASKET_BUILDING",
+  "createdDate": "2026-11-12T20:56:30.708Z",
+  "lastUpdatedDate": "2026-11-12T21:28:02.944Z",
+  "schedule": {
+    "startDate": "2026-11-13T08:00:00+00:00",
+    "endDate": "2027-04-01T06:59:59+00:00"
+  },
+  "budget": {
+    "type": "AMOUNT",
+    "value": 99999.0,
+    "currencyCode": "CAD"
+  },
+  "benefit": {
+    "discount": {
+      "type": "PERCENTAGE_OFF",
+      "percentOff": 5.0
+    },
+    "perCustomerUses": 1,
+    "stacking": "NOT_ALLOWED"
+  },
+  "issues": [],
+  "customerSegments": [],
+  "purchaseRequirements": {
+    "selection": {
+      "type": "CATALOG"
+    },
+    "condition": {
+      "amountThreshold": {
+        "type": "AT_LEAST",
+        "currency": {
+          "amount": 2.0,
+          "currencyCode": "CAD"
+        }
+      }
+    }
+  },
+  "merchandising": {
+    "displayOnWebsite": "ALLOWED"
+  },
+  "status": "RUNNING",
+  "selection": {
+    "type": "CATALOG"
+  }
+}

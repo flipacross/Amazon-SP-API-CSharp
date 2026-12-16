@@ -64,6 +64,7 @@ Install-Package CSharpAmazonSpAPI
 | [External Fulfillment Shipments](https://developer-docs.amazon.com/sp-api/reference/externalfulfillmentshipments-api-v2024-09-11) | ✅ | `getShipments`, `getShipment`, `processShipment`, `createPackages`, `updatePackage`, `retrieveShippingOptions`, `generateShipLabels`, `generateInvoice`, `retrieveInvoice`, `updatePackageStatus` |
 | [Data Kiosk (v2023-11-15)](https://developer-docs.amazon.com/sp-api/reference/datakiosk-api-v2023-11-15-reference) | ✅ | `getQueries`, `createQuery`, `getQuery`, `cancelQuery`, `getDocument` |
 | [Support (v2025-02-01)](https://developer-docs.amazon/sp-api/reference/support-v2025-02-01) | ✅ | `listCases`, `getCase`, `listContacts` |
+| [Promotions (v2025-12-01)](https://developer-docs.amazon.com/sp-api/reference/promotions-v2025-12-01) | ✅ | `searchPromotions`, `getPromotion`, `getSelection` |
 
 #### Vendor
 
@@ -1436,6 +1437,24 @@ var supportCase = amazonConnection.Support.GetCase("CASE_ID");
 
 // 3. List the case's email, chat and phone contacts (attachment download URLs expire after 15 minutes).
 var contacts = amazonConnection.Support.ListContacts("CASE_ID", new ParameterListContacts { SortOrder = SupportSortOrder.ASC });
+```
+### Promotions (v2025-12-01): Read a store's promotions and their selections
+For more samples, please check [Here](https://github.com/abuzuhri/Amazon-SP-API-CSharp/blob/main/Source/FikaAmazonAPI.SampleCode/PromotionsSample.cs). Enum-valued fields are strings (see `PromotionStatusValues` and friends), so a value Amazon adds never throws.
+```CSharp
+// 1. Search: all pages as a flat list, or one page with SearchPromotionsByNextTokenAsync.
+var promotions = amazonConnection.Promotions.SearchPromotions(new ParameterSearchPromotions
+{
+    MarketplaceId = "ATVPDKIKX0DER",
+    Statuses = new List<string> { PromotionStatusValues.Running }
+});
+
+// 2. Get one promotion (the response is the promotion itself).
+var promotion = amazonConnection.Promotions.GetPromotion("PROMOTION_ID",
+    new ParameterGetPromotion { IncludedData = new List<string> { PromotionIncludedDataValues.Selection } });
+
+// 3. Read one page of an ITEMS selection.
+var selection = amazonConnection.Promotions.GetSelectionByNextToken("PROMOTION_ID", "SELECTION_ID",
+    new ParameterGetSelection { RevisionId = 1 });
 ```
 ---
 ## Q & A
