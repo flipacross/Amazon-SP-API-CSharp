@@ -1444,7 +1444,7 @@ For more samples, please check [Here](https://github.com/abuzuhri/Amazon-SP-API-
 // 1. Search: all pages as a flat list, or one page with SearchPromotionsByNextTokenAsync.
 var promotions = amazonConnection.Promotions.SearchPromotions(new ParameterSearchPromotions
 {
-    MarketplaceId = "ATVPDKIKX0DER",
+    MarketplaceIds = new List<string> { "ATVPDKIKX0DER" },
     Statuses = new List<string> { PromotionStatusValues.Running }
 });
 

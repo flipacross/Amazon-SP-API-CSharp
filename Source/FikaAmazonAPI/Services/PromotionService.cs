@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -33,33 +34,22 @@ namespace FikaAmazonAPI.Services
         public async Task<IList<Promotion>> SearchPromotionsAsync(ParameterSearchPromotions parameter, CancellationToken ct = default)
         {
             if (parameter == null)
-                throw new ArgumentNullException(nameof(parameter));
+                throw new InvalidDataException("parameter is required");
 
             var list = new List<Promotion>();
-            var callerToken = parameter.PaginationToken;
-            try
+            do
             {
-                string previousToken = null;
-                do
-                {
-                    var page = await SearchPromotionsByNextTokenAsync(parameter, ct);
-                    if (page?.Promotions != null)
-                        list.AddRange(page.Promotions);
+                var page = await SearchPromotionsByNextTokenAsync(parameter, ct);
+                if (page?.Promotions != null)
+                    list.AddRange(page.Promotions);
 
-                    var nextToken = page?.Pagination?.NextToken;
-                    if (!string.IsNullOrEmpty(nextToken) && (nextToken == previousToken || nextToken == parameter.PaginationToken))
-                        throw new InvalidOperationException("searchPromotions returned the same pagination token twice in a row.");
-
-                    previousToken = nextToken;
-                    parameter.PaginationToken = nextToken;
-                }
-                while (!string.IsNullOrEmpty(parameter.PaginationToken));
+                // The token stays on the parameter so the caller can continue manually.
+                var nextToken = page?.Pagination?.NextToken;
+                if (!string.IsNullOrEmpty(nextToken) && nextToken == parameter.PaginationToken)
+                    throw new InvalidOperationException("searchPromotions returned the same pagination token twice in a row.");
+                parameter.PaginationToken = nextToken;
             }
-            finally
-            {
-                // The caller's object must look the same after the call.
-                parameter.PaginationToken = callerToken;
-            }
+            while (!string.IsNullOrEmpty(parameter.PaginationToken));
 
             return list;
         }
@@ -73,7 +63,7 @@ namespace FikaAmazonAPI.Services
         public async Task<SearchPromotionsResponse> SearchPromotionsByNextTokenAsync(ParameterSearchPromotions parameter, CancellationToken ct = default)
         {
             if (parameter == null)
-                throw new ArgumentNullException(nameof(parameter));
+                throw new InvalidDataException("parameter is required");
             ValidateLimit(parameter.Limit);
 
             await CreateAuthorizedRequestAsync(PromotionsApiUrls.Promotions, Method.Get, parameter.getParameters(), parameter: parameter, cancellationToken: ct);
@@ -114,7 +104,7 @@ namespace FikaAmazonAPI.Services
             ValidateId(promotionId, nameof(promotionId));
             ValidateId(selectionId, nameof(selectionId));
             if (parameter == null)
-                throw new ArgumentNullException(nameof(parameter));
+                throw new InvalidDataException("parameter is required");
             ValidateLimit(parameter.Limit);
 
             await CreateAuthorizedRequestAsync(PromotionsApiUrls.Selection(promotionId, selectionId), Method.Get, parameter.getParameters(), parameter: parameter, cancellationToken: ct);
@@ -126,13 +116,13 @@ namespace FikaAmazonAPI.Services
         private static void ValidateLimit(int? limit)
         {
             if (limit.HasValue && (limit.Value < 1 || limit.Value > 100))
-                throw new ArgumentOutOfRangeException(nameof(limit), limit.Value, "Limit must be between 1 and 100.");
+                throw new InvalidDataException("Limit must be between 1 and 100");
         }
 
         private static void ValidateId(string value, string name)
         {
             if (string.IsNullOrWhiteSpace(value))
-                throw new ArgumentException(name + " is required", name);
+                throw new InvalidDataException(name + " is required");
         }
     }
 }

@@ -3,15 +3,11 @@ using FikaAmazonAPI.Search;
 namespace FikaAmazonAPI.Parameter.Promotions
 {
     /// <summary>
-    /// Parameters for getSelection. The 2025-12-01 model defines no marketplace query parameter, so
-    /// MarketplaceId is carried for the caller's bookkeeping and is not sent.
+    /// Parameters for getSelection.
     /// </summary>
     [CamelCase]
     public class ParameterGetSelection : ParameterBased
     {
-        [IgnoreToAddParameter]
-        public string MarketplaceId { get; set; }
-
         /// <summary>
         /// The selection revision, from the promotion's Selection.RevisionId. Required by Amazon.
         /// </summary>

@@ -65,31 +65,41 @@ namespace Tests
             Assert.That(roundTripped["status"]!.Value<string>(), Is.EqualTo("RUNNING"));
         }
 
+        private static Dictionary<string, string> Params(ParameterSearchPromotions p) =>
+            p.getParameters().ToDictionary(x => x.Key, x => x.Value);
+
         [Test]
         public void ParameterSearchPromotions_SendsMarketplaceIdsAndCommaSeparatedLists()
         {
-            var parameters = new ParameterSearchPromotions
+            var parameters = Params(new ParameterSearchPromotions
             {
-                MarketplaceId = "A2EUQ1WTGCTBG2",
+                MarketplaceIds = new List<string> { "A2EUQ1WTGCTBG2", "ATVPDKIKX0DER" },
                 Statuses = new List<string> { "RUNNING", "UPCOMING" },
-                UpdateDateAfter = new DateTime(2026, 12, 1, 0, 0, 0, DateTimeKind.Utc),
                 Limit = 50,
                 IncludedData = new List<string> { "ISSUES", "CUSTOMER_SEGMENTS" },
-            }.getParameters().ToDictionary(p => p.Key, p => p.Value);
+            });
 
-            Assert.That(parameters["marketplaceIds"], Is.EqualTo("A2EUQ1WTGCTBG2"));
+            Assert.That(parameters["marketplaceIds"], Is.EqualTo("A2EUQ1WTGCTBG2,ATVPDKIKX0DER"));
             Assert.That(parameters["statuses"], Is.EqualTo("RUNNING,UPCOMING"));
             Assert.That(parameters["includedData"], Is.EqualTo("ISSUES,CUSTOMER_SEGMENTS"));
-            Assert.That(parameters["updateDateAfter"], Is.EqualTo("2026-12-01T00:00:00.000Z"));
             Assert.That(parameters["limit"], Is.EqualTo("50"));
-            Assert.That(parameters.ContainsKey("marketplaceId"), Is.False);
+        }
 
+        [Test]
+        public void ParameterSearchPromotions_SendsDatesAsUtc()
+        {
             var local = new DateTime(2026, 12, 1, 12, 0, 0, DateTimeKind.Local);
-            var localParameters = new ParameterSearchPromotions { UpdateDateAfter = local, StartDateAfter = new DateTime(2026, 12, 1, 5, 0, 0, DateTimeKind.Unspecified) };
-            var sent = localParameters.getParameters().ToDictionary(p => p.Key, p => p.Value);
-            Assert.That(sent["updateDateAfter"], Is.EqualTo(local.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")));
-            Assert.That(sent["startDateAfter"], Is.EqualTo("2026-12-01T05:00:00.000Z"));
-            Assert.That(localParameters.UpdateDateAfter, Is.EqualTo(local));
+
+            var parameters = Params(new ParameterSearchPromotions
+            {
+                UpdateDateAfter = local,
+                StartDateAfter = new DateTime(2026, 12, 1, 5, 0, 0, DateTimeKind.Unspecified),
+                EndDateAfter = new DateTime(2026, 12, 2, 0, 0, 0, DateTimeKind.Utc),
+            });
+
+            Assert.That(parameters["updateDateAfter"], Is.EqualTo(local.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")));
+            Assert.That(parameters["startDateAfter"], Is.EqualTo("2026-12-01T05:00:00.000Z"));
+            Assert.That(parameters["endDateAfter"], Is.EqualTo("2026-12-02T00:00:00.000Z"));
         }
     }
 }

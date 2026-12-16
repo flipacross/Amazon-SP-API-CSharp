@@ -11,9 +11,9 @@ namespace FikaAmazonAPI.Parameter.Promotions
     public class ParameterSearchPromotions : ParameterBased
     {
         /// <summary>
-        /// The marketplace to read promotions from. Sent as marketplaceIds.
+        /// The marketplaces to read promotions from.
         /// </summary>
-        public string MarketplaceId { get; set; }
+        public IList<string> MarketplaceIds { get; set; }
 
         /// <summary>
         /// Statuses to return; see PromotionStatusValues.
@@ -54,35 +54,5 @@ namespace FikaAmazonAPI.Parameter.Promotions
         /// Which revision to match when filtering.
         /// </summary>
         public string Revision { get; set; }
-
-        public override List<KeyValuePair<string, string>> getParameters()
-        {
-            // ParameterBased formats dates with a literal "Z", so hand it UTC values and put the caller's back.
-            var originals = (StartDateAfter, StartDateBefore, EndDateAfter, EndDateBefore, UpdateDateAfter);
-            StartDateAfter = ToUtc(StartDateAfter);
-            StartDateBefore = ToUtc(StartDateBefore);
-            EndDateAfter = ToUtc(EndDateAfter);
-            EndDateBefore = ToUtc(EndDateBefore);
-            UpdateDateAfter = ToUtc(UpdateDateAfter);
-            List<KeyValuePair<string, string>> parameters;
-            try
-            {
-                parameters = base.getParameters();
-            }
-            finally
-            {
-                (StartDateAfter, StartDateBefore, EndDateAfter, EndDateBefore, UpdateDateAfter) = originals;
-            }
-
-            var marketplace = parameters.FindIndex(p => p.Key == "marketplaceId");
-            if (marketplace >= 0)
-                parameters[marketplace] = new KeyValuePair<string, string>("marketplaceIds", parameters[marketplace].Value);
-            return parameters;
-        }
-
-        private static DateTime? ToUtc(DateTime? value) =>
-            !value.HasValue ? value
-            : value.Value.Kind == DateTimeKind.Local ? value.Value.ToUniversalTime()
-            : DateTime.SpecifyKind(value.Value, DateTimeKind.Utc);
     }
 }

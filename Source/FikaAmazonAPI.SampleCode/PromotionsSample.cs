@@ -17,7 +17,7 @@ public class PromotionsSample
         // Reads every page and returns a flat list.
         var promotions = amazonConnection.Promotions.SearchPromotions(new ParameterSearchPromotions
         {
-            MarketplaceId = "ATVPDKIKX0DER",
+            MarketplaceIds = new List<string> { "ATVPDKIKX0DER" },
             Statuses = new List<string> { PromotionStatusValues.Running, PromotionStatusValues.Upcoming },
             Limit = 50
         });
@@ -26,7 +26,7 @@ public class PromotionsSample
     public void SearchPromotionsOnePage()
     {
         // ONLY USE THIS SAMPLE IF YOU NEED TO READ ONE PAGE AT A TIME.
-        var parameter = new ParameterSearchPromotions { MarketplaceId = "ATVPDKIKX0DER", Limit = 10 };
+        var parameter = new ParameterSearchPromotions { MarketplaceIds = new List<string> { "ATVPDKIKX0DER" }, Limit = 10 };
         var page = amazonConnection.Promotions.SearchPromotionsByNextToken(parameter);
 
         if (!string.IsNullOrEmpty(page.Pagination?.NextToken))
