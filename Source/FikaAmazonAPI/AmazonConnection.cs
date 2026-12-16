@@ -70,6 +70,7 @@ namespace FikaAmazonAPI
         public ReplenishmentService Replenishment => this._Replenishment ?? throw _NoCredentials;
         public ApplicationManagementService ApplicationManagement => this._ApplicationManagement ?? throw _NoCredentials;
         public SupportService Support => this._Support ?? throw _NoCredentials;
+        public PromotionService Promotions => this._Promotions ?? throw _NoCredentials;
 
 
         private AppIntegrationsServiceV20240401 _AppIntegrationsServiceV20240401 { get; set; }
@@ -122,6 +123,7 @@ namespace FikaAmazonAPI
         private ReplenishmentService _Replenishment { get; set; }
         private ApplicationManagementService _ApplicationManagement { get; set; }
         private SupportService _Support { get; set; }
+        private PromotionService _Promotions { get; set; }
 
         private UnauthorizedAccessException _NoCredentials = new UnauthorizedAccessException($"Error, you cannot make calls to Amazon without credentials!");
 
@@ -199,6 +201,7 @@ namespace FikaAmazonAPI
             this._Replenishment = new ReplenishmentService(this.Credentials, _loggerFactory);
             this._ApplicationManagement = new ApplicationManagementService(this.Credentials, _loggerFactory);
             this._Support = new SupportService(this.Credentials, _loggerFactory);
+            this._Promotions = new PromotionService(this.Credentials, _loggerFactory);
 
             AmazonCredential.DebugMode = this.Credentials.IsDebugMode;
         }

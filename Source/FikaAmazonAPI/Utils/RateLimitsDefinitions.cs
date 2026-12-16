@@ -323,6 +323,11 @@ namespace FikaAmazonAPI.Utils
               { RateLimitType.Support_ListCases,       new RateLimits(1.0M, 1) },
               { RateLimitType.Support_GetCase,         new RateLimits(1.0M, 1) },
               { RateLimitType.Support_ListContacts,    new RateLimits(1.0M, 1) },
+
+              // Promotions API v2025-12-01 usage plans.
+              { RateLimitType.Promotions_SearchPromotions, new RateLimits(0.1M, 4) },
+              { RateLimitType.Promotions_GetPromotion,     new RateLimits(0.1M, 2) },
+              { RateLimitType.Promotions_GetSelection,     new RateLimits(0.1M, 2) },
             };
 
         }

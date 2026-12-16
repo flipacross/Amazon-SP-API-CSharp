@@ -49,7 +49,10 @@ namespace FikaAmazonAPI.Search
                     string output = "";
                     if (PropertyType == typeof(DateTime) || PropertyType == typeof(Nullable<DateTime>))
                     {
-                        output = ((DateTime)value).ToString(Constants.DateISO8601Format);
+                        var dateTime = (DateTime)value;
+                        if (dateTime.Kind == DateTimeKind.Local)
+                            dateTime = dateTime.ToUniversalTime();
+                        output = dateTime.ToString(Constants.DateISO8601Format);
                     }
                     else if (propTypeName == typeof(String).Name)
                     {
