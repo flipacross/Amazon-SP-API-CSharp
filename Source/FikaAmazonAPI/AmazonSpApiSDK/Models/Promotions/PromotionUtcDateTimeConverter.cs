@@ -12,7 +12,13 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Models.Promotions
         public override object ReadJson(JsonReader reader, Type objectType, object existingValue, JsonSerializer serializer)
         {
             var value = base.ReadJson(reader, objectType, existingValue, serializer);
-            return value is DateTime dateTime ? dateTime.ToUniversalTime() : value;
+            if (!(value is DateTime dateTime))
+                return value;
+
+            // No offset in the string: Amazon sends UTC, so label it instead of shifting it.
+            return dateTime.Kind == DateTimeKind.Unspecified
+                ? DateTime.SpecifyKind(dateTime, DateTimeKind.Utc)
+                : dateTime.ToUniversalTime();
         }
     }
 }

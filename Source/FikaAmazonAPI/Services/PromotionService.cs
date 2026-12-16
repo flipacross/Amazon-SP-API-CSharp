@@ -36,14 +36,30 @@ namespace FikaAmazonAPI.Services
                 throw new ArgumentNullException(nameof(parameter));
 
             var list = new List<Promotion>();
-            do
+            var callerToken = parameter.PaginationToken;
+            try
             {
-                var page = await SearchPromotionsByNextTokenAsync(parameter, ct);
-                if (page?.Promotions != null)
-                    list.AddRange(page.Promotions);
-                parameter.PaginationToken = page?.Pagination?.NextToken;
+                string previousToken = null;
+                do
+                {
+                    var page = await SearchPromotionsByNextTokenAsync(parameter, ct);
+                    if (page?.Promotions != null)
+                        list.AddRange(page.Promotions);
+
+                    var nextToken = page?.Pagination?.NextToken;
+                    if (!string.IsNullOrEmpty(nextToken) && (nextToken == previousToken || nextToken == parameter.PaginationToken))
+                        throw new InvalidOperationException("searchPromotions returned the same pagination token twice in a row.");
+
+                    previousToken = nextToken;
+                    parameter.PaginationToken = nextToken;
+                }
+                while (!string.IsNullOrEmpty(parameter.PaginationToken));
             }
-            while (!string.IsNullOrEmpty(parameter.PaginationToken));
+            finally
+            {
+                // The caller's object must look the same after the call.
+                parameter.PaginationToken = callerToken;
+            }
 
             return list;
         }
@@ -58,6 +74,7 @@ namespace FikaAmazonAPI.Services
         {
             if (parameter == null)
                 throw new ArgumentNullException(nameof(parameter));
+            ValidateLimit(parameter.Limit);
 
             await CreateAuthorizedRequestAsync(PromotionsApiUrls.Promotions, Method.Get, parameter.getParameters(), parameter: parameter, cancellationToken: ct);
             return await ExecuteRequestAsync<SearchPromotionsResponse>(RateLimitType.Promotions_SearchPromotions, ct);
@@ -98,12 +115,19 @@ namespace FikaAmazonAPI.Services
             ValidateId(selectionId, nameof(selectionId));
             if (parameter == null)
                 throw new ArgumentNullException(nameof(parameter));
+            ValidateLimit(parameter.Limit);
 
             await CreateAuthorizedRequestAsync(PromotionsApiUrls.Selection(promotionId, selectionId), Method.Get, parameter.getParameters(), parameter: parameter, cancellationToken: ct);
             return await ExecuteRequestAsync<GetSelectionResponse>(RateLimitType.Promotions_GetSelection, ct);
         }
 
         #endregion
+
+        private static void ValidateLimit(int? limit)
+        {
+            if (limit.HasValue && (limit.Value < 1 || limit.Value > 100))
+                throw new ArgumentOutOfRangeException(nameof(limit), limit.Value, "Limit must be between 1 and 100.");
+        }
 
         private static void ValidateId(string value, string name)
         {

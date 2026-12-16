@@ -83,6 +83,13 @@ namespace Tests
             Assert.That(parameters["updateDateAfter"], Is.EqualTo("2026-12-01T00:00:00.000Z"));
             Assert.That(parameters["limit"], Is.EqualTo("50"));
             Assert.That(parameters.ContainsKey("marketplaceId"), Is.False);
+
+            var local = new DateTime(2026, 12, 1, 12, 0, 0, DateTimeKind.Local);
+            var localParameters = new ParameterSearchPromotions { UpdateDateAfter = local, StartDateAfter = new DateTime(2026, 12, 1, 5, 0, 0, DateTimeKind.Unspecified) };
+            var sent = localParameters.getParameters().ToDictionary(p => p.Key, p => p.Value);
+            Assert.That(sent["updateDateAfter"], Is.EqualTo(local.ToUniversalTime().ToString("yyyy-MM-ddTHH:mm:ss.fffZ")));
+            Assert.That(sent["startDateAfter"], Is.EqualTo("2026-12-01T05:00:00.000Z"));
+            Assert.That(localParameters.UpdateDateAfter, Is.EqualTo(local));
         }
     }
 }

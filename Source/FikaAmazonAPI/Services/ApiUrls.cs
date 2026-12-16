@@ -852,8 +852,8 @@ namespace FikaAmazonAPI.AmazonSpApiSDK.Services
             private static readonly string _resourceBaseUrl = "/promotions/2025-12-01";
 
             public static string Promotions => $"{_resourceBaseUrl}/promotions";
-            public static string Promotion(string promotionId) => $"{Promotions}/{promotionId}";
-            public static string Selection(string promotionId, string selectionId) => $"{Promotion(promotionId)}/selections/{selectionId}";
+            public static string Promotion(string promotionId) => $"{Promotions}/{Uri.EscapeDataString(promotionId)}";
+            public static string Selection(string promotionId, string selectionId) => $"{Promotion(promotionId)}/selections/{Uri.EscapeDataString(selectionId)}";
         }
 
     }
