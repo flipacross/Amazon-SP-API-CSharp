@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using FikaAmazonAPI.Search;
 
 namespace FikaAmazonAPI.Parameter.Promotions
@@ -19,5 +20,10 @@ namespace FikaAmazonAPI.Parameter.Promotions
         /// The token of the next page.
         /// </summary>
         public string PaginationToken { get; set; }
+
+        /// <summary>
+        /// Datasets to include; Amazon allows only PromotionIncludedDataValues.Issues (ISSUES) here.
+        /// </summary>
+        public IList<string> IncludedData { get; set; }
     }
 }

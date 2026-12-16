@@ -1,5 +1,6 @@
 using FikaAmazonAPI.AmazonSpApiSDK.Models.Promotions;
 using FikaAmazonAPI.Parameter.Promotions;
+using FikaAmazonAPI.Search;
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
 
@@ -65,7 +66,7 @@ namespace Tests
             Assert.That(roundTripped["status"]!.Value<string>(), Is.EqualTo("RUNNING"));
         }
 
-        private static Dictionary<string, string> Params(ParameterSearchPromotions p) =>
+        private static Dictionary<string, string> Params(ParameterBased p) =>
             p.getParameters().ToDictionary(x => x.Key, x => x.Value);
 
         [Test]
@@ -83,6 +84,19 @@ namespace Tests
             Assert.That(parameters["statuses"], Is.EqualTo("RUNNING,UPCOMING"));
             Assert.That(parameters["includedData"], Is.EqualTo("ISSUES,CUSTOMER_SEGMENTS"));
             Assert.That(parameters["limit"], Is.EqualTo("50"));
+        }
+
+        [Test]
+        public void ParameterGetSelection_SendsRevisionAndIncludedData()
+        {
+            var parameters = Params(new ParameterGetSelection
+            {
+                RevisionId = 3,
+                IncludedData = new List<string> { PromotionIncludedDataValues.Issues },
+            });
+
+            Assert.That(parameters["revisionId"], Is.EqualTo("3"));
+            Assert.That(parameters["includedData"], Is.EqualTo("ISSUES"));
         }
 
         [Test]
