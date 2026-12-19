@@ -77,6 +77,7 @@ namespace FikaAmazonAPI.RestSharp
                 message.Content = new StringContent(request.JsonBody, Encoding.UTF8, "application/json");
             }
 
+            AmazonAgent.Identify(message, _httpClient);
             return message;
         }
 

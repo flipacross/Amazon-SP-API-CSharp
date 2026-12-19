@@ -224,7 +224,7 @@ namespace FikaAmazonAPI.Services
             if (reportDocument.CompressionAlgorithm is ReportDocument.CompressionAlgorithmEnum.GZIP)
                 isCompressionFile = true;
 
-            var client = new System.Net.WebClient();
+            using var client = AmazonAgent.CreateDocumentClient();
             string fileName = Guid.NewGuid().ToString();
 
             if (isCompressionFile)
@@ -287,7 +287,7 @@ namespace FikaAmazonAPI.Services
             if (reportDocument.CompressionAlgorithm is ReportDocument.CompressionAlgorithmEnum.GZIP)
                 isCompressionFile = true;
 
-            var client = new System.Net.WebClient();
+            using var client = AmazonAgent.CreateDocumentClient();
 
             if (isCompressionFile)
                 client.Headers[System.Net.HttpRequestHeader.AcceptEncoding] = "gzip";
