@@ -273,7 +273,7 @@ namespace FikaAmazonAPI.Services
         {
             byte[] imageData = null;
 
-            using (var wc = new System.Net.WebClient())
+            using (var wc = AmazonAgent.CreateDocumentClient())
                 imageData = await wc.DownloadDataTaskAsync(new Uri(url));
 
             return new MemoryStream(imageData);
@@ -288,6 +288,7 @@ namespace FikaAmazonAPI.Services
             }
 
             HttpWebRequest request = (HttpWebRequest)WebRequest.Create(destinationUrl);
+            request.UserAgent = AmazonAgent.UserAgent;
 
             byte[] bytes = null;
             if (contentFormate == ContentFormate.File)

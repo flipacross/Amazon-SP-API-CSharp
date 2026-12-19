@@ -22,7 +22,7 @@ namespace FikaAmazonAPI.Services
 {
     public class MerchantShippingTemplateService : RequestService
     { 
-        private readonly HttpClient _httpClient = new HttpClient();
+        private readonly HttpClient _httpClient = AmazonAgent.CreateClient();
         private ProductTypeService _ProductType;
 
         public MerchantShippingTemplateService(AmazonCredential amazonCredential, ILoggerFactory? loggerFactory) : base(amazonCredential, loggerFactory)

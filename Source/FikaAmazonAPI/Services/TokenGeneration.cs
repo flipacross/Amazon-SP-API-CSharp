@@ -40,7 +40,7 @@ namespace FikaAmazonAPI.Services
         {
             TokenResponse tokenResponse = null;
                         
-            using (HttpClient client = new HttpClient())
+            using (HttpClient client = AmazonAgent.CreateClient())
             {
                 var endpoint = new Uri(Constants.AmazonTokenEndPoint);
                 client.BaseAddress = new Uri(endpoint.GetLeftPart(UriPartial.Authority));
@@ -76,7 +76,7 @@ namespace FikaAmazonAPI.Services
         {
             string data = string.Empty;
 
-            using (HttpClient client = new HttpClient())
+            using (HttpClient client = AmazonAgent.CreateClient())
             {
                 client.BaseAddress = new Uri("https://api.amazon.com");
                 var byteArray = Encoding.ASCII.GetBytes($"{ClientId}:{ClientSecret}");
