@@ -99,6 +99,21 @@ namespace FikaAmazonAPI.SampleCode
         }
 
         /// <summary>
+        /// Cancels a seller-fulfilled, unshipped order at the buyer's request, then reads the order: the cancellation is
+        /// asynchronous, so it is confirmed only when the fulfillment status is CANCELLED.
+        /// </summary>
+        public async Task CancelOrderForBuyer(string orderId)
+        {
+            await amazonConnection.OrdersV20260101.CancelOrderAsync(orderId, CancelReasonCodeEnum.BUYER_CANCELLED);
+            var order = await amazonConnection.OrdersV20260101.GetOrderAsync(new ParameterGetOrder
+            {
+                OrderId = orderId,
+                IncludedData = new List<IncludedDataEnum> { IncludedDataEnum.FULFILLMENT }
+            });
+            Console.WriteLine(orderId + " " + order.Fulfillment.FulfillmentStatus);
+        }
+
+        /// <summary>
         /// Registers a hook that receives every successful (2xx) raw response body before it is deserialized.
         /// Useful for storing the original payload next to the parsed result. The content can contain buyer PII.
         /// </summary>
