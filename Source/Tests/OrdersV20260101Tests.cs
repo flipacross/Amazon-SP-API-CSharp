@@ -48,6 +48,11 @@ namespace Tests
         }
 
         [Test]
+        public void CancelOrderRequest_SerializesAsAmazonReadsIt() =>
+            Assert.That(JsonConvert.SerializeObject(new CancelOrderRequest(CancelReasonCodeEnum.BUYER_CANCELLED)),
+                Is.EqualTo(@"{""cancelReasonCode"":""BUYER_CANCELLED""}"));
+
+        [Test]
         public void DeliveryTipBreakdown_Deserializes()
         {
             const string json = @"{""grandTotal"":{""amount"":""5.00"",""currencyCode"":""USD""},""breakdowns"":[{""type"":""DELIVERY_TIP"",""status"":""PENDING"",""subtotal"":{""amount"":""5.00"",""currencyCode"":""USD""}}]}";

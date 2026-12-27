@@ -85,5 +85,26 @@ namespace FikaAmazonAPI.Services
         }
 
         #endregion
+
+        #region CancelOrder
+
+        /// <summary>
+        /// Asks Amazon to cancel the whole seller-fulfilled, unshipped order (partial cancellations are not supported).
+        /// Returning means Amazon accepted the request (202, also for an order that is already canceled), not that the order
+        /// is canceled: read the order or its ORDER_CHANGE notification for that. An order that is not eligible answers 400.
+        /// </summary>
+        public bool CancelOrder(string orderId, CancelReasonCodeEnum cancelReasonCode) =>
+            Task.Run(() => CancelOrderAsync(orderId, cancelReasonCode)).ConfigureAwait(false).GetAwaiter().GetResult();
+
+        /// <inheritdoc cref="CancelOrder"/>
+        public async Task<bool> CancelOrderAsync(string orderId, CancelReasonCodeEnum cancelReasonCode, CancellationToken cancellationToken = default)
+        {
+            await CreateAuthorizedRequestAsync(OrdersApiUrls.CancelOrderV20260101(orderId), RestSharp.Method.Put,
+                postJsonObj: new CancelOrderRequest(cancelReasonCode), cancellationToken: cancellationToken);
+            await ExecuteRequestAsync<AmazonSpApiSDK.Models.Orders.NoContentResult>(RateLimitType.OrderV20260101_CancelOrder, cancellationToken);
+            return true;
+        }
+
+        #endregion
     }
 }
